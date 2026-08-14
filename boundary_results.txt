@@ -1,0 +1,82 @@
+﻿=================================================================
+  INDIA BOUNDARY CHECK - Route Verification
+=================================================================
+
+CACHED: (28.7041, 77.1025) -> (26.1445, 91.7362) (1780.5 km)
+[OK] Delhi -> Guwahati - 1780.54 km, 19773 points, all within India
+CACHED: (26.1445, 91.7362) -> (28.7041, 77.1025) (1783.6 km)
+[OK] Guwahati -> Delhi - 1783.62 km, 20022 points, all within India
+CACHED: (22.5726, 88.3639) -> (26.1445, 91.7362) (756.2 km)
+[FAIL] Kolkata -> Guwahati
+   Distance: 756.2 km | Points: 16390
+   [!] BANGLADESH crossing: 4508 points (sample: lat=22.5729, lon=88.3640)
+CACHED: (26.1445, 91.7362) -> (22.5726, 88.3639) (757.3 km)
+[FAIL] Guwahati -> Kolkata
+   Distance: 757.3 km | Points: 16371
+   [!] BANGLADESH crossing: 4458 points (sample: lat=23.9999, lon=90.7709)
+CACHED: (28.7041, 77.1025) -> (23.8103, 91.2787) (1829.4 km)
+[FAIL] Delhi -> Agartala
+   Distance: 1829.4 km | Points: 20636
+   [!] BANGLADESH crossing: 5558 points (sample: lat=23.1965, lon=88.0014)
+CACHED: (23.8103, 91.2787) -> (28.7041, 77.1025) (1852.3 km)
+[FAIL] Agartala -> Delhi
+   Distance: 1852.26 km | Points: 22248
+   [!] BANGLADESH crossing: 5654 points (sample: lat=23.8103, lon=91.2786)
+CACHED: (22.5726, 88.3639) -> (23.8103, 91.2787) (423.6 km)
+[FAIL] Kolkata -> Agartala
+   Distance: 423.62 km | Points: 5365
+   [!] BANGLADESH crossing: 5030 points (sample: lat=22.5729, lon=88.3640)
+CACHED: (23.8103, 91.2787) -> (22.5726, 88.3639) (424.7 km)
+[FAIL] Agartala -> Kolkata
+   Distance: 424.74 km | Points: 5313
+   [!] BANGLADESH crossing: 4989 points (sample: lat=23.8103, lon=91.2786)
+CACHED: (19.076, 72.8777) -> (26.1445, 91.7362) (2583.6 km)
+[OK] Mumbai -> Guwahati - 2583.61 km, 27373 points, all within India
+CACHED: (26.1445, 91.7362) -> (19.076, 72.8777) (2573.8 km)
+[OK] Guwahati -> Mumbai - 2573.75 km, 27049 points, all within India
+CACHED: (26.7271, 88.423) -> (26.1445, 91.7362) (418.7 km)
+[OK] Siliguri -> Guwahati - 418.71 km, 5987 points, all within India
+CACHED: (26.1445, 91.7362) -> (26.7271, 88.423) (419.2 km)
+[OK] Guwahati -> Siliguri - 419.23 km, 6204 points, all within India
+CACHED: (26.2675, 88.196) -> (26.7271, 88.423) (73.3 km)
+[OK] Islampur -> Siliguri - 73.34 km, 921 points, all within India
+CACHED: (26.7271, 88.423) -> (26.2675, 88.196) (71.5 km)
+[OK] Siliguri -> Islampur - 71.49 km, 819 points, all within India
+CACHED: (26.1445, 91.7362) -> (24.8398, 92.7789) (302.1 km)
+[OK] Guwahati -> Silchar - 302.12 km, 10648 points, all within India
+CACHED: (24.8398, 92.7789) -> (23.8103, 91.2787) (280.8 km)
+[FAIL] Silchar -> Agartala
+   Distance: 280.8 km | Points: 7288
+   [!] BANGLADESH crossing: 1086 points (sample: lat=23.9999, lon=91.4346)
+CACHED: (23.8103, 91.2787) -> (24.8398, 92.7789) (280.8 km)
+[FAIL] Agartala -> Silchar
+   Distance: 280.81 km | Points: 7267
+   [!] BANGLADESH crossing: 1073 points (sample: lat=23.8103, lon=91.2786)
+CACHED: (19.076, 72.8777) -> (22.5726, 88.3639) (1891.5 km)
+[FAIL] Mumbai -> Kolkata
+   Distance: 1891.45 km | Points: 17505
+   [!] BANGLADESH crossing: 722 points (sample: lat=22.4722, lon=88.0001)
+CACHED: (22.5726, 88.3639) -> (19.076, 72.8777) (1885.0 km)
+[FAIL] Kolkata -> Mumbai
+   Distance: 1884.96 km | Points: 16863
+   [!] BANGLADESH crossing: 668 points (sample: lat=22.5729, lon=88.3640)
+CACHED: (28.7041, 77.1025) -> (19.076, 72.8777) (1381.7 km)
+[OK] Delhi -> Mumbai - 1381.65 km, 15255 points, all within India
+CACHED: (19.076, 72.8777) -> (28.7041, 77.1025) (1376.7 km)
+[OK] Mumbai -> Delhi - 1376.67 km, 15234 points, all within India
+CACHED: (28.7041, 77.1025) -> (22.5726, 88.3639) (1459.1 km)
+[FAIL] Delhi -> Kolkata
+   Distance: 1459.1 km | Points: 15593
+   [!] BANGLADESH crossing: 850 points (sample: lat=23.1965, lon=88.0014)
+CACHED: (22.5726, 88.3639) -> (28.7041, 77.1025) (1481.3 km)
+[FAIL] Kolkata -> Delhi
+   Distance: 1481.35 km | Points: 17224
+   [!] BANGLADESH crossing: 954 points (sample: lat=22.5729, lon=88.3640)
+CACHED: (30.3165, 78.0322) -> (26.1445, 91.7362) (1839.6 km)
+[OK] Dehradun -> Guwahati - 1839.63 km, 21165 points, all within India
+CACHED: (26.1445, 91.7362) -> (30.3165, 78.0322) (1841.2 km)
+[OK] Guwahati -> Dehradun - 1841.15 km, 21488 points, all within India
+
+=================================================================
+  RESULTS: [OK] 13 passed | [FAIL] 12 failed | [!] 0 errors
+=================================================================

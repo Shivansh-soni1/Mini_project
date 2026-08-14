@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Integrated Flight Router</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-deep:    #050d1a;
+            --bg-panel:   #091325;
+            --bg-card:    #0d1e36;
+            --bg-card2:   #0f2340;
+            --border:     rgba(30,90,180,0.22);
+            --border-glow:rgba(59,130,246,0.45);
+            --blue-vivid: #3b82f6;
+            --blue-neon:  #00aaff;
+            --blue-mid:   #1d6fd8;
+            --gold:       #f59e0b;
+            --green:      #10b981;
+            --text-pri:   #e2eafc;
+            --text-sec:   #8da2c4;
+            --text-muted: #4e6180;
+            --accent-rec: #00ffcc;
+            --shadow-blue:0 0 15px rgba(0,170,255,0.25);
+            --shadow-card:0 10px 30px rgba(2,5,12,0.6);
+            --radius:     12px;
+            --radius-sm:  6px;
+            --transition: all 0.25s ease;
+        }
+
+        html, body {
+            height: 100%; width: 100%;
+            font-family: 'Exo 2', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-pri);
+            overflow: hidden;
+        }
+
+        .nav-icon { width: 18px; height: 18px; color: var(--text-sec); transition: var(--transition); }
+
+        /* Navigation Sidebar Module (180px) */
+        .module-nav {
+            position: fixed; left: 0; top: 0;
+            width: 180px; height: 100vh;
+            background: #111622;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex; flex-direction: column;
+            padding: 24px 12px; gap: 6px; z-index: 100;
+        }
+        .module-nav .nav-logo {
+            padding: 0 12px; margin-bottom: 24px; text-decoration: none;
+            transition: var(--transition); color: var(--blue-neon);
+            display: flex; align-items: center;
+        }
+        
+        .module-nav a.nav-btn {
+            width: 100%; height: 44px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: flex-start;
+            text-decoration: none; color: var(--text-sec);
+            transition: var(--transition); padding: 0 14px; gap: 12px;
+            border: 1px solid transparent; position: relative;
+        }
+        .module-nav a.nav-btn:hover { background: rgba(255, 255, 255, 0.03); color: #fff; }
+        .module-nav a.nav-btn.active { background: rgba(255, 255, 255, 0.05); color: #fff; }
+        .module-nav a.nav-btn.active .nav-icon { color: var(--accent-rec); }
+        .module-nav a.nav-btn.active::before {
+            content: ''; position: absolute; right: 14px;
+            width: 6px; height: 6px; background-color: var(--accent-rec);
+            border-radius: 50%; box-shadow: 0 0 8px var(--accent-rec);
+        }
+        .module-nav a.nav-btn .nav-text { font-size: 13px; font-weight: 500; text-transform: capitalize; }
+        .module-nav .nav-spacer { flex: 1; }
+        .module-nav .nav-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.05); margin: 8px 0; }
+
+        .container { display: flex; height: 100vh; width: calc(100% - 180px); margin-left: 180px; }
+
+        .sidebar {
+            width: 440px; min-width: 440px; background: var(--bg-panel);
+            border-right: 1px solid var(--border); overflow-y: auto;
+            display: flex; flex-direction: column; z-index: 10;
+        }
+
+        .header { padding: 32px 28px 20px; }
+        .header h1 { font-family: 'Rajdhani', sans-serif; font-size: 32px; font-weight: 700; color: #fff; }
+        .header h1 span { color: var(--blue-neon); text-shadow: var(--shadow-blue); }
+
+        .content { padding: 0 28px 32px; flex: 1; }
+
+        form { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+        .input-group { position: relative; display: flex; flex-direction: column; gap: 6px; }
+        .input-group label { font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--text-sec); }
+        .input-wrapper { position: relative; display: flex; align-items: center; }
+        .input-wrapper i { position: absolute; left: 14px; color: var(--blue-neon); width: 16px; height: 16px; pointer-events: none; }
+        form input {
+            width: 100%; height: 46px; background: rgba(5, 13, 26, 0.4); border: 1px solid var(--border);
+            border-radius: var(--radius-sm); padding: 0 14px 0 42px; color: #fff; font-family: 'Exo 2', sans-serif;
+            font-size: 14px; transition: var(--transition);
+        }
+        form input:focus { outline: none; border-color: var(--blue-neon); }
+        
+        .btn-submit {
+            height: 48px; background: var(--blue-mid); border: 1px solid var(--blue-neon);
+            border-radius: var(--radius-sm); color: #fff; font-family: 'Rajdhani', sans-serif;
+            font-size: 16px; font-weight: 700; text-transform: uppercase;
+            cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px;
+        }
+        .btn-submit:hover { background: var(--blue-neon); box-shadow: var(--shadow-blue); }
+
+        .suggestions-box {
+            position: absolute; top: calc(100% + 2px); left: 0; right: 0;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+            max-height: 200px; overflow-y: auto; z-index: 1000;
+        }
+        .suggestion-item { padding: 10px 14px; font-size: 13px; color: var(--text-pri); cursor: pointer; }
+        .suggestion-item:hover { background: rgba(255,255,255,0.04); color: var(--blue-neon); }
+
+        .map-container { flex: 1; background: var(--bg-deep); }
+        #leafletMap { width: 100%; height: 100%; z-index: 1; }
+    </style>
+</head>
+<body>
+
+<!-- Left Module Side Navigation -->
+<div class="module-nav">
+    <a href="#" class="nav-logo">
+        <i data-lucide="globe" style="width: 22px; height: 22px; margin-right: 10px;"></i>
+        <span style="font-family: 'Rajdhani', sans-serif; font-weight:700; font-size:18px; color:#fff;">Hub</span>
+    </a>
+    <a href="/?source={{ from_place }}&destination={{ to_place }}&date={{ date }}" class="nav-btn" title="Route">
+        <i data-lucide="map" class="nav-icon"></i>
+        <span class="nav-text">Map</span>
+    </a>
+    <a href="/plan?source={{ from_place }}&destination={{ to_place }}&date={{ date }}" class="nav-btn" title="Train">
+        <i data-lucide="train" class="nav-icon"></i>
+        <span class="nav-text">Train</span>
+    </a>
+    <a href="#" class="nav-btn active" title="Flight">
+        <i data-lucide="plane" class="nav-icon"></i>
+        <span class="nav-text">Flights</span>
+    </a>
+    <div class="nav-spacer"></div>
+    <div class="nav-divider"></div>
+    <a href="/" class="nav-btn" title="New Search">
+        <i data-lucide="rotate-ccw" class="nav-icon" style="color: var(--accent-rec);"></i>
+        <span class="nav-text" style="color: var(--accent-rec);">New Search</span>
+    </a>
+</div>
+
+<div class="container">
+    <div class="sidebar">
+        <div class="header">
+            <h1>FLIGHT <span>PLANNER</span></h1>
+        </div>
+
+        <div class="content">
+            <form action="/flight/results" method="GET">
+                <div class="input-group">
+                    <label for="from_place">Departure City / Terminal</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="map-pin"></i>
+                        <input type="text" id="from_place" name="from_place" placeholder="Departure location..." value="{{ from_place }}" autocomplete="off" required/>
+                    </div>
+                    <div id="source-suggestions" class="suggestions-box"></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="to_place">Arrival Destination</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="navigation"></i>
+                        <input type="text" id="to_place" name="to_place" placeholder="Destination location..." value="{{ to_place }}" autocomplete="off" required/>
+                    </div>
+                    <div id="destination-suggestions" class="suggestions-box"></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="date">Departure Timeline</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="calendar"></i>
+                        <input type="date" id="date" name="date" value="{{ date }}" required/>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i data-lucide="search" style="width:18px; height:18px;"></i>
+                    Scan Flight Vectors
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="map-container">
+        <div id="leafletMap"></div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    const map = L.map('leafletMap').setView([22.0, 78.0], 5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+    document.querySelectorAll('.leaflet-tile').forEach(el => {
+        el.style.filter = "invert(1) hue-rotate(190deg) brightness(0.75) saturate(0.8)";
+    });
+
+    function setupAutocomplete(inputId, boxId) {
+        const input = document.getElementById(inputId);
+        const box = document.getElementById(boxId);
+        let timeout = null;
+
+        input.addEventListener("input", function() {
+            clearTimeout(timeout);
+            const query = input.value.trim();
+            if (query.length < 2) { box.innerHTML = ""; return; }
+
+            timeout = setTimeout(() => {
+                fetch(`/autocomplete?q=${encodeURIComponent(query)}`)
+                    .then(res => res.json())
+                    .then(suggestions => {
+                        box.innerHTML = "";
+                        suggestions.forEach(name => {
+                            const item = document.createElement("div");
+                            item.className = "suggestion-item";
+                            item.textContent = name;
+                            item.addEventListener("click", () => {
+                                input.value = name;
+                                box.innerHTML = "";
+                            });
+                            box.appendChild(item);
+                        });
+                    });
+            }, 300);
+        });
+
+        document.addEventListener("click", e => {
+            if (!input.contains(e.target) && !box.contains(e.target)) box.innerHTML = "";
+        });
+    }
+
+    setupAutocomplete("from_place", "source-suggestions");
+    setupAutocomplete("to_place", "destination-suggestions");
+
+    document.addEventListener('DOMContentLoaded', function() {
+        lucide.createIcons();
+    });
+</script>
+</body>
+</html>
